@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+      crossorigin="anonymous"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+      crossorigin="anonymous"
+    />
+     <link rel="icon" type="image/png" href="/Image/Logo.png">
+    <title>SH-SAFE</title>
+  </head>
+  <body style="background-color:rgba(192, 220, 234, 0.815)">
+    <header class="header bg-light shadow-sm">
+  <div class="container">
+    <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
+
+     <!-- Logo and Brand -->
+<div class="logo d-flex align-items-center">
+  <a href="#" class="d-flex align-items-center text-decoration-none">
+    <div class="logo-img-wrapper me-2">
+      <img src="./Image/Logo.png" alt="Logo" class="logo-img">
+    </div>
+    <h3 class="Brand_name mb-0 fw-bold text-dark">SH CAFE</h3>
+  </a>
+</div>
+
+      
+
+      <!-- Navbar Links (Desktop) -->
+      <nav class="manu d-none d-lg-flex"> 
+        <a href="#" id="homeLink" class="nav-link px-3 fw-bold">Home</a>
+        <a href="#" id="aboutLink" class="nav-link px-3  fw-bold">About</a>
+        <a href="#" id="servicesLink" class="nav-link px-3  fw-bold">Services</a>
+        <a href="#" id="contactLink" class="nav-link px-3 fw-bold">Contact</a>
+      </nav>
+
+      <!-- Search & Cart -->
+      <div class="d-flex align-items-center">
+        <!-- Search Input (Desktop) -->
+        <div class="me-3 d-none d-md-block" style="width:200px;">
+  <input type="search" id="searchInput" class="form-control form-control-sm" placeholder="Search... 🔍">
+</div>
+
+        <!-- Cart Icon -->
+        <div class="position-relative">
+          <i class="fa-solid fa-cart-shopping text-white fs-4" id="cartBtn" style="cursor:pointer;"></i>
+          <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">0</span>
+        </div>
+
+        <!-- Hamburger for Mobile -->
+        <button class="btn btn-outline-dark d-lg-none ms-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<!-- Cart Modal (kept your original modal) -->
+<div id="cartModal" class="modal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3 bg-info">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title text-primary">🛒 My Orders</h5>
+        <button type="button" id="closeBtn" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul id="cartItems" class="list-unstyled fw-bold"style="max-height: 300px; overflow-y: auto;"></ul>
+        <p class="text-danger"><strong>Total: $<span id="cartTotal">0.00</span></strong></p>
+      </div>
+      <div class="modal-footer">
+        <button id="backBtn" class="btn btn-secondary" data-bs-dismiss="modal">⬅ Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Banner -->
+    <div class="banner">
+      <div class="banner-content">
+        <h1>Welcome to Our Website Cafe</h1>
+        <p>Make something amazing with us</p>
+        <a href="#" class="btn btn-success">Get Started</a>
+      </div>
+    </div>
+
+    <!-- Menu Category -->
+    <div class="menu_drink text-center">
+      <ul>
+        <li><a href="#" id="showDrink">Drink</a></li>
+        <li><a href="#" id="showFood">Food</a></li>
+      </ul>
+    </div>
+
+    <!-- Drink Menu (default visible) -->
+      <div class="drink-menu" id="drinkMenu">
+        <h2>🍹 Drink Menu</h2>
+        <div class="menu-items">
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Minty Summer Cooler</p>
+            <div class="img-container">
+              <img src="https://images.milkandmore.co.uk/image/upload/f_auto,q_auto:eco/w_iw/f_auto/w_500,d_back_up_image.jpg,c_scale/v1626876287/Blog/Recipes/summer-cooler-mocktail/summer-cooler-mocktail-main.jpg"alt=""/>
+            </div>
+            <p>Make sure you stay as cool as a cucumber in the hot weather</p>
+            <span class="fw-bold me-3">$3.00</span>
+            <button class="order-btn" type="button">Order Now</button>
+
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Iced Coffee</p>
+            <div class="img-container">
+              <img src="https://media.istockphoto.com/id/980280776/photo/iced-coffee.jpg?s=612x612&w=0&k=20&c=pd7V7C7dEUGTK_Qw1faI5tMlxdlxs40k4oKJGU2DWZw="alt=""/>
+            </div>
+            <p>Strong coffee served over ice with milk</p>
+            <span class="fw-bold me-3">$2.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Strawberry Limeade</p>
+            <div class="img-container">
+              <img src="https://www.fifteenspatulas.com/wp-content/uploads/2015/07/Refreshing-Summer-Drinks-Fifteen-Spatulas-1.jpg"alt=""/>
+            </div>
+            <p>This strawberry limeade is perfectly sweet and tart.</p>
+            <span class="fw-bold me-3">$3.50</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Matcha Latte</p>
+            <div class="img-container">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrNoIAKZCWtVxlaFrNQcR1ERJeUIB4HOGbSw&s"alt=""/>
+            </div>
+            <p>Strong coffee served over ice with milk</p>
+            <span class="fw-bold me-3">$4.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">4th of July Layered Drink</p>
+            <div class="img-container">
+              <img src="https://i1.wp.com/lmld.org/wp-content/uploads/2013/06/4th-of-July-Layered-Drink-21.jpg"alt=""/>
+            </div>
+            <p>These red white and blue layered drinks are perfect.</p>
+            <span class="fw-bold me-3">$3.75</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">4 Refreshing Summer Drinks</p>
+            <div class="img-container">
+              <img src="https://www.fifteenspatulas.com/wp-content/uploads/2015/07/Refreshing-Summer-Drinks-Fifteen-Spatulas-3-640x640.jpg"alt=""/>
+            </div>
+            <p>This strawberry limeade is perfectly sweet and tart.</p>
+            <span class="fw-bold me-3">$5.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Top 32 non-alcoholic drinks</p>
+            <div class="img-container">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_P29ahidKzTmZPXIUWw960-VeAxR8D662OMphqw09VpwqL1GDc34BXx5V8X3hItqLgQU&usqp=CAU"alt=""/>
+            </div>
+            <p>This strawberry limeade is perfectly sweet and tart.</p>
+            <span class="fw-bold me-3">$2.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Non-alcoholic drinks</p>
+            <div class="img-container">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4ziCtUfd0udCs8r45mTVC9Nzy2Oq1YklVyw&s"alt=""/>
+            </div>
+            <p>Fresh and cool, just enjoy with this new idea</p>
+            <span class="fw-bold me-3">$2.50</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+        </div>
+      </div>
+
+
+    <!-- Food Menu (hidden) -->
+      <div class="drink-menu" id="foodMenu" style="display: none">
+        <h2>🍔 Food Menu</h2>
+        <div class="menu-items">
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Easy Recipes | Good Food</p>
+            <div class="img-container mb-5">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGUk4hWa0Y2vBF_-6tWTixdrd0LPfdT6rEkA&s"alt=""/>
+            </div>
+            <span class="fw-bold me-3 text-danger">$7.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Mille-Feuille</p>
+            <div class="img-container mb-5">
+              <img src="https://www.foodandwine.com/thmb/jEw3vgW4BiEIpy6aoEnTw3yMrLQ=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/Mille-Fuille-FT-Recipe1024-a3229fbcdc8e4a1983c5fa4487ce344c.jpeg"alt=""/>
+            </div>
+            <span class="fw-bold me-3 text-danger">$6.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Easy Recipes | Good Food</p>
+            <div class="img-container mb-5">
+              <img src="https://images.immediate.co.uk/production/volatile/sites/30/2022/06/Party-food-recipes-fcfb3af.jpg"alt=""/>
+            </div>
+            <span class="fw-bold me-3 text-danger">$9.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Inquirer Food Festival</p>
+            <div class="img-container mb-5">
+              <img src="https://foodfest.inquirer.com/wp-content/uploads/sites/10/2025/05/a517567cafa19a344b9edac845524df228d7cdb9.jpg"alt=""/>
+            </div>
+            <span class="fw-bold me-3 text-danger">$7.50</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Maqlooba</p>
+            <div class="img-container mb-5">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuxfBNECZiatHvwsUBJHphtRFW5GxeDnbWWA&s"alt=""/>
+            </div>
+            <span class="fw-bold me-2 text-danger">$10.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Cuisines recipes | Good Food</p>
+            <div class="img-container mb-5">
+              <img src="https://images.immediate.co.uk/production/volatile/sites/30/2022/08/Corndogs-7832ef6.jpg?quality=90&resize=556,505"alt=""/>
+            </div>
+            <span class="fw-bold me-3 text-danger">$5.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Air fryer roast chicken</p>
+            <div class="img-container mb-5">
+              <img src="https://ichef.bbci.co.uk/food/ic/food_16x9_1600/recipes/air_fryer_roast_chicken_27390_16x9.jpg"alt=""/>
+            </div>
+            <span class="fw-bold me-2 text-danger">$15.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+          <div class="menu-card">
+            <p class="title fw-bold mb-2">Famous Foods California</p>
+            <div class="img-container mb-5">
+              <img src="https://discovercaliforniawines.com/wp-content/uploads/2022/09/IMG_5231-scaled-e1663183689615.jpg"alt=""/>
+            </div>
+            <span class="fw-bold me-3 text-danger">$6.00</span>
+             <button class="order-btn" type="button">Order Now</button>
+          </div>
+        </div>
+      </div>
+    <!-- 🔥 Dynamic Sections -->
+    <div id="homeSection" class="content-section" style="display:block; text-align:center; padding:40px;">
+      <h2>🍹 Welcome to SH Cafe</h2>
+      <p>Enjoy our delicious drinks, food, and more!</p>
+    </div>
+
+    <!-- ABOUT -->
+<div id="aboutSection" class="content-section" style="display:none; padding:60px 20px; background:white;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">👨‍🍳 About <span style="color:#28a745;">SH Cafe</span></h2>
+    <p style="max-width:700px; margin:0 auto; font-size:18px; color:#555;">
+      SH Cafe was founded with the mission of bringing people together over great food and drinks.  
+      We are passionate about crafting the perfect coffee, serving fresh meals, and creating a relaxing atmosphere for everyone.
+    </p>
+    <div class="row mt-5">
+      <div class="col-md-4">
+        <i class="fa-solid fa-mug-hot fa-3x text-success mb-3"></i>
+        <h5>Best Coffee</h5>
+        <p class="text-muted small">Our beans are sourced from premium farms worldwide.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="fa-solid fa-utensils fa-3x text-success mb-3"></i>
+        <h5>Delicious Food</h5>
+        <p class="text-muted small">We serve dishes prepared with fresh, local ingredients.</p>
+      </div>
+      <div class="col-md-4">
+        <i class="fa-solid fa-heart fa-3x text-success mb-3"></i>
+        <h5>Great Atmosphere</h5>
+        <p class="text-muted small">A place where everyone feels at home.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+   <!-- SERVICES -->
+<div id="servicesSection" class="content-section" style="display:none; padding:60px 20px; background:#f9f9f9;">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">📦 Our <span style="color:#28a745;">Services</span></h2>
+    <p style="max-width:700px; margin:0 auto; font-size:18px; color:#555;">
+      At SH Cafe, we go beyond serving food and drinks — we provide experiences.
+    </p>
+    <div class="row mt-5">
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm rounded-3 p-3">
+          <i class="fa-solid fa-store fa-2x text-success mb-2"></i>
+          <h5>Dine-In</h5>
+          <p class="small text-muted">Enjoy your meals in our cozy and modern café space.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm rounded-3 p-3">
+          <i class="fa-solid fa-bag-shopping fa-2x text-success mb-2"></i>
+          <h5>Takeaway</h5>
+          <p class="small text-muted">Grab your favorite coffee or meal on the go.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-3">
+        <div class="card shadow-sm rounded-3 p-3">
+          <i class="fa-solid fa-truck fa-2x text-success mb-2"></i>
+          <h5>Delivery</h5>
+          <p class="small text-muted">Fast delivery right to your doorstep.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- CONTACT -->
+    <div id="contactSection" class="content-section" style="display:none; padding:60px 20px; background:white;">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-3">📞 Contact <span style="color:#28a745;">Us</span></h2>
+        <p style="max-width:600px; margin:0 auto; font-size:18px; color:#555;">
+          We’d love to hear from you! Whether you have questions, feedback, or want to book a table, feel free to reach out.
+        </p>
+        <div class="row mt-4 justify-content-center">
+          <div class="col-md-4 text-start">
+            <p><i class="fa-solid fa-envelope text-success"></i> shcafe@gmail.com</p>
+            <p><i class="fa-solid fa-phone text-success"></i> +855 887 759 113</p>
+            <p><i class="fa-solid fa-location-dot text-success"></i> Phnom Penh, Cambodia</p>
+          </div>
+          <div class="col-md-6">
+            <form class="p-3 shadow rounded bg-light">
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Your Name">
+              </div>
+              <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Your Email">
+              </div>
+              <div class="mb-3">
+                <textarea class="form-control" rows="3" placeholder="Your Message"></textarea>
+              </div>
+              <button class="btn btn-success w-100">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- CONTACT -->
+    <div id="contactSection" class="content-section" style="display:none; padding:60px 20px; background:white;">
+      <div class="container text-center">
+        <h2 class="fw-bold mb-3">📞 Contact <span style="color:#28a745;">Us</span></h2>
+        <p style="max-width:600px; margin:0 auto; font-size:18px; color:#555;">
+          We’d love to hear from you! Whether you want to book a table, ask a question, or just say hi, feel free to reach out.
+        </p>
+        
+        <div class="row mt-5">
+          <!-- Contact Info -->
+          <div class="col-md-4 text-start mb-4">
+            <h5 class="fw-bold mb-3">📍 Visit Us</h5>
+            <p><i class="fa-solid fa-location-dot text-success"></i> #19C, St 1019, Tuek Thla, Sen Sok, Phnom Penh</p>
+            
+            <h5 class="fw-bold mt-4 mb-3">📞 Call Us</h5>
+            <p><i class="fa-solid fa-phone text-success"></i> +855 88 775 9113</p>
+            
+            <h5 class="fw-bold mt-4 mb-3">📧 Email</h5>
+            <p><i class="fa-solid fa-envelope text-success"></i> shcafe@gmail.com</p>
+            
+            <h5 class="fw-bold mt-4 mb-3">💬 Social</h5>
+            <div>
+              <a href="https://facebook.com" class="me-3"><i class="fa-brands fa-facebook fa-2x text-primary"></i></a>
+              <a href="https://instagram.com" class="me-3"><i class="fa-brands fa-instagram fa-2x text-danger"></i></a>
+              <a href="https://tiktok.com"><i class="fa-brands fa-tiktok fa-2x text-dark"></i></a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="col-md-4 mb-4">
+            <h5 class="fw-bold mb-3">✉️ Send a Message</h5>
+            <form class="p-3 shadow rounded bg-light">
+              <div class="mb-3">
+                <input type="text" class="form-control" placeholder="Your Name" required>
+              </div>
+              <div class="mb-3">
+                <input type="email" class="form-control" placeholder="Your Email" required>
+              </div>
+              <div class="mb-3">
+                <input type="tel" class="form-control" placeholder="Your Phone">
+              </div>
+              <div class="mb-3">
+                <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+              </div>
+              <button class="btn btn-success w-100">Send Message</button>
+            </form>
+          </div>
+
+          <!-- Google Map -->
+          <div class="col-md-4 mb-4">
+            <h5 class="fw-bold mb-3">🗺 Find Us</h5>
+            <div style="width:100%; height:300px; border-radius:10px; overflow:hidden;">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.943374430123!2d104.89205697467652!3d11.579874688628779!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x310951b0c45ec2a9%3A0x6efb4b9e55e60b0f!2sSen%20Sok%2C%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1692950400000!5m2!1sen!2skh" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+        <!-- FOOTER -->
+  <footer class="bg-dark text-light pt-5">
+  <div class="ms-3 me-3 icon">
+    <!-- Social Header -->
+    <div class="row mb-4 text-center text-md-start align-items-center">
+      <div class="col-md-6 mb-3 mb-md-0">
+        <p class="mb-0">Get contact with us on social network</p>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <a href="https://www.facebook.com/share/1EAZ4QiQq8/?mibextid=wwXIfr" class="text-light me-3">
+          <i class="fa-brands fa-facebook fa-lg"></i>
+        </a>
+        <a href="https://www.tiktok.com/@heng240705?is_from_webapp=1&sender_device=pc" class="text-light me-3">
+          <i class="fa-brands fa-tiktok fa-lg"></i>
+        </a>
+        <a href="https://www.instagram.com/sokheng3627?igsh=MWNsaG81ZWQzOTB6eg%3D%3D&utm_source=qr" class="text-light">
+          <i class="fa-brands fa-instagram fa-lg"></i>
+        </a>
+      </div>
+    </div>
+
+    <hr class="border-light">
+
+    <!-- Footer Body -->
+    <div class="row text-center text-md-start">
+      <!-- Option 1: Logo & Description -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold">SH CAFE</h5>
+        <p>We are a young company always looking for new and creative ideas to help you with our products in your everyday work.</p>
+      </div>
+
+      <!-- Option 2: Contact Info -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-3">Contact</h5>
+        <p><i class="fa-solid fa-location-dot me-2"></i> #19C, St 1019, Tuek Thla, Sen Sok, Phnom Penh</p>
+        <p><i class="fa-solid fa-phone-volume me-2"></i> 088 775 9113</p>
+        <p><i class="fa-solid fa-envelope me-2"></i> shcafe@gmail.com</p>
+        <p><i class="fa-brands fa-telegram me-2"></i> Sok_Henng4</p>
+      </div>
+
+      <!-- Option 3: Customer Support -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-3">Customer Support</h5>
+        <ul class="list-unstyled">
+          <li>FAQ</li>
+          <li>Knowledge Base</li>
+          <li>Online Support</li>
+          <li>Privacy Policy</li>
+          <li>Terms & Conditions</li>
+        </ul>
+      </div>
+
+      <!-- Option 4: Use Cases -->
+      <div class="col-md-3 mb-4">
+        <h5 class="fw-bold mb-3">Use Cases</h5>
+        <ul class="list-unstyled">
+          <li>Listed Companies</li>
+          <li>Partricia Industries</li>
+          <li>Investments In EQT</li>
+          <li>Press Releases</li>
+          <li>Bondholders</li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="border-light">
+
+    <!-- Footer Bottom -->
+    <div class="row">
+      <div class="col text-center py-3">
+        <small>&copy; 2025 SH CAFE. All rights reserved.</small>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+    <!-- Scripts -->
+    <script src="./main.js"></script>
+
+    <script>
+      // Handle header menu clicks
+      document.addEventListener("DOMContentLoaded", () => {
+        const banner = document.querySelector(".banner-content");
+        const menuDrink = document.querySelector(".menu_drink");
+        const drinkMenu = document.getElementById("drinkMenu");
+        const foodMenu = document.getElementById("foodMenu");
+        const beerMenu = document.getElementById("beerMenu");
+
+        const sections = {
+          home: document.getElementById("homeSection"),
+          about: document.getElementById("aboutSection"),
+          services: document.getElementById("servicesSection"),
+          contact: document.getElementById("contactSection")
+        };
+
+        function showSection(section) {
+          // Hide all sections
+          Object.values(sections).forEach(sec => sec.style.display = "none");
+
+          // Show selected section
+          sections[section].style.display = "block";
+
+          // Control menu_drink (only show on home)
+          if (section === "home") {
+            menuDrink.style.display = "block";
+            drinkMenu.style.display = "block";
+            
+          } else {
+            menuDrink.style.display = "none";
+            drinkMenu.style.display = "none";
+            foodMenu.style.display = "none";
+            beerMenu.style.display = "none";
+          }
+
+          // Update banner text
+          if (section === "home") {
+            banner.innerHTML = `<h1>Welcome to Our Website Cafe</h1><p>Make something amazing with us</p><a href="#" class="btn btn-success">Get Started</a>`;
+          } else if (section === "about") {
+            banner.innerHTML = `<h1>About SH Cafe</h1><p>We create happiness in every cup ☕</p>`;
+          } else if (section === "services") {
+            banner.innerHTML = `<h1>Our Services</h1><p>Fast, reliable, and always fresh!</p>`;
+          } else if (section === "contact") {
+            banner.innerHTML = `<h1>Contact Us</h1><p>We’d love to hear from you ❤️</p>`;
+          }
+        }
+
+        // Menu event listeners
+        document.getElementById("homeLink").addEventListener("click", (e) => {
+          e.preventDefault(); showSection("home");
+        });
+        document.getElementById("aboutLink").addEventListener("click", (e) => {
+          e.preventDefault(); showSection("about");
+        });
+        document.getElementById("servicesLink").addEventListener("click", (e) => {
+          e.preventDefault(); showSection("services");
+        });
+        document.getElementById("contactLink").addEventListener("click", (e) => {
+          e.preventDefault(); showSection("contact");
+        });
+      });
+
+    </script>
+  </body>
+</html>

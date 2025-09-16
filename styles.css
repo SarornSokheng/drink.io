@@ -1,0 +1,458 @@
+/* Header container */
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Borel&family=Bungee+Spice&family=Bungee+Tint&family=Cascadia+Code:ital,wght@0,200..700;1,200..700&family=Content:wght@400;700&family=Edu+NSW+ACT+Hand+Pre:wght@400..700&family=Fasthand&family=Konkhmer+Sleokchher&family=Metal&family=Monoton&family=Playwrite+RO:wght@100..400&family=Rubik+Distressed&family=Shadows+Into+Light&family=Slabo+27px&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Borel&family=Bungee+Spice&family=Bungee+Tint&family=Cascadia+Code:ital,wght@0,200..700;1,200..700&family=Content:wght@400;700&family=Edu+NSW+ACT+Hand+Pre:wght@400..700&family=Fasthand&family=Kaushan+Script&family=Konkhmer+Sleokchher&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Metal&family=Monoton&family=Playwrite+RO:wght@100..400&family=Rubik+Distressed&family=Shadows+Into+Light&family=Slabo+27px&display=swap');
+.Brand {
+   font-family: "Battambang", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+.header {
+  position: fixed;
+  display: flex;  
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  padding: 15px 50px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  flex-wrap: wrap;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo-img-wrapper {
+  width: 60px;         /* responsive size */
+  height: 60px;
+  border-radius: 50%;  /* circular logo */
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2); /* subtle shadow */
+  transition: transform 0.3s ease;
+}
+
+.logo-img-wrapper:hover {
+  transform: scale(1.1); /* slight zoom on hover */
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Brand_name {
+  font-size: 1.9rem;   
+  margin-left: 20px;
+  color: #333;
+  font-family: "Slabo 27px", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+@media (max-width: 768px) {
+  .logo-img-wrapper {
+    width: 50px;
+    height: 50px;
+  }
+  .Brand {
+    font-size: 1.2rem;
+  }
+}
+
+
+/* Menu container */
+.manu {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  flex: 1; /* menu takes remaining space */
+  flex-wrap: wrap; /* wrap on small screens */
+}
+
+/* Menu links */
+.manu a {
+  text-decoration: none;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+.manu a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #ffeb3b;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.manu a:hover::after {
+  width: 100%;
+}
+
+.manu a:hover {
+  color: #ffeb3b;
+  transform: scale(1.05);
+}
+
+/* Welcome text */
+.welcome-text {
+  text-align: center;
+  margin-top: 200px;
+  font-size: 2rem;
+  color: #333;
+  padding: 0 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 20px;
+  }
+
+  .manu {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .logo {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .welcome-text {
+    font-size: 1.5rem;
+    margin-top: 150px;
+  }
+
+  .manu a {
+    font-size: 0.9rem;
+  }
+}
+
+.banner {
+  width: 100%;
+  height: 100vh; 
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+              url("./Image/banner.jpg") no-repeat center center/cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+}
+
+.banner-content {
+  max-width: 800px;
+  padding: 20px;
+}
+
+.banner h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+.banner p {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #0066ff, #0044cc);
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.btn:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #0044cc, #002a80);
+  box-shadow: 0 8px 25px rgba(0, 68, 204, 0.6);
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+
+.btn:hover::after {
+  left: 120%;
+}
+
+
+
+
+.menu_drink {
+
+  width: 100%;                
+  text-align: center;         
+  margin: 20px 0;             
+}
+
+.menu_drink ul {
+  display: inline-flex;      
+  list-style: none;          
+  gap: 40px;                 
+  padding: 0;
+  margin: 0 auto;            
+}
+
+.menu_drink ul li {
+  display: inline-block;
+}
+
+.menu_drink ul li a {
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 18px;
+  color: #333;
+  transition: color 0.3s ease;
+}
+
+.menu_drink ul li a:hover {
+  color: #28a745;
+}
+
+
+
+
+/* Drink Menu Section */
+.menu-items {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  justify-items: center;
+  margin: 20px 0;
+}
+
+.menu-card {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+  width: 100%;
+  max-width: 250px;
+}
+.menu-card .title{
+  color: brown;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Image container with fixed size */
+.img-container {
+  width: 200px;
+  height: 200px;
+  overflow: hidden;
+  margin: 0 auto 10px auto;
+  border-radius: 12px;
+}
+
+.img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+
+.menu-card p,
+.menu-card h3,
+.menu-card span {
+  text-align: center;
+  margin: 5px 0;
+}
+.order-btn {
+  margin-left: 60px;
+  background: linear-gradient(135deg, #009084, #0988ea);
+  color: #fff;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: 0.4s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.order-btn:hover {
+  background: linear-gradient(135deg, #d30bab, #4c4eaf);
+  box-shadow: 0 8px 20px rgba(76, 175, 80, 0.6);
+  
+}
+/* Responsive */
+@media (max-width: 992px) {
+  .menu-items { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .menu-items { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .menu-items { grid-template-columns: 1fr; }
+}
+.footer{    
+  height: 450px;            
+  background-color:rgba(3, 26, 50, 0.6); 
+
+}
+.footer .header_footer{
+  width: 100%;
+  height: 25%;
+  background-color: #4b27c3b3;
+  color: white;
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+.header_footer .p{
+  margin-left: 50px;
+  width: 300px;
+  height: 70%;
+  /* background-color: #ffeb3b; */
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.header_footer .icon{
+  width: 300px;
+  height: 70%;
+  /* background-color: #ffeb3b; */
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+.icon a{
+  color: white;
+}
+.icon i{
+  cursor: pointer;
+  transition: 0.3s;
+}
+.icon i:hover {
+  transform: scale(1.4) rotate(10deg); /* grows and rotates slightly */
+  color: #540371;
+  text-shadow: 0 0 10px #00fff1, 0 0 20px #00fff1, 0 0 30px #00fff1; /* glowing effect */
+}
+.body_footer{
+  width: 100%;
+  height: 75%;
+  background-color: #333;
+  display: flex;
+  justify-content: space-between;
+}
+.body_footer .option1{
+  width: 23%;
+  height: 100%;
+  /* background-color: blanchedalmond; */
+  /* display: flex; */
+  justify-content: center;
+}
+.option1 .logo_option{
+  width: 100%;
+  height: 30%;
+  margin-top: 20px;
+  /* background-color: #00f2fe; */
+  justify-content: center;
+  display: flex;
+  align-items: center;
+}
+@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Borel&family=Bungee+Spice&family=Bungee+Tint&family=Cascadia+Code:ital,wght@0,200..700;1,200..700&family=Content:wght@400;700&family=Edu+NSW+ACT+Hand+Pre:wght@400..700&family=Fasthand&family=Kaushan+Script&family=Konkhmer+Sleokchher&family=Metal&family=Monoton&family=Playwrite+RO:wght@100..400&family=Rubik+Distressed&family=Shadows+Into+Light&family=Slabo+27px&display=swap');
+.logo_option h3{
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: white;
+}
+.option1 .topic{
+  width: 100%;
+  height: 70%;
+  /* background-color: #4facfe; */
+  padding: 10px;
+}
+.topic p{
+  margin-left: 20px;
+}
+.option2{
+  width: 23%;
+  height: 100%;
+  /* background-color: blanchedalmond; */
+}
+.option2 h3{
+  margin-top: 45px;
+  justify-content: center;
+  display: flex;
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: white;
+}
+.option3{
+  width: 23%;
+  height: 100%;
+  /* background-color: blanchedalmond; */
+}
+.option3 h3{
+  margin-top: 45px;
+  justify-content: center;
+  display: flex;
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: white;
+}
+.option4{
+  width: 23%;
+  height: 100%;
+  /* background-color: blanchedalmond; */
+}
+.option4 h3{
+  margin-top: 45px;
+  justify-content: center;
+  display: flex;
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  font-style: normal;
+  color: white;
+}
